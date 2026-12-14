@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>FoodLink – Connecting Surplus to Purpose</title>
+<meta name="claude:search" content="FoodLink is a demo marketplace that connects businesses with charities for packaged food donations and with recyclers for organic waste collection. Switch between provider, receiver, recycler and admin demo roles, list items, request collections and view impact. Resembles a surplus-food sharing app. Fictional Chennai data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--g:#16A34A;--gd:#14532D;--gl:#DCFCE7;--bg:#F8FAF9;--c:#fff;--t:#172B24;--t2:#64748B;--a:#D97706;--e:#DC2626;--b:#e2e8f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1a15;--c:#16241d;--t:#e8f1ec;--t2:#9fb0a7;--b:#2a3b33;--gl:#143524;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.5 Inter,system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--c);border-bottom:1px solid var(--b);position:sticky;top:0}
+.logo{cursor:pointer;line-height:0}.logo svg{height:46px;width:auto;color:var(--t);font-family:Inter,system-ui,sans-serif}
+nav{display:flex;flex-wrap:wrap;gap:4px}nav a,button{font:inherit;cursor:pointer}
+nav a{padding:6px 10px;border-radius:8px;color:var(--t2);text-decoration:none}nav a.on{background:var(--gl);color:var(--gd)}
+main{max-width:960px;margin:0 auto;padding:16px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:600}.btn.o{background:none;color:var(--g);border:1px solid var(--g)}.btn.r{background:var(--e)}.btn.s{padding:5px 10px;font-size:13px}
+input,select{font:inherit;padding:8px;border:1px solid var(--b);border-radius:8px;background:var(--bg);color:var(--t);width:100%;margin:3px 0 8px}
+label{font-size:13px;color:var(--t2)}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--gl);color:var(--gd)}.tag.w{background:#fef3c7;color:#92400e}.tag.x{background:#fee2e2;color:var(--e)}
+.im{height:130px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:8px;background:linear-gradient(135deg,#bbf7d0,#dcfce7)}.im.w{background:linear-gradient(135deg,#fde68a,#fef3c7)}.im.big{height:200px;font-size:96px}.hero{padding:28px 0}.hero h1{font-size:30px;margin:0 0 8px}.s2{color:var(--t2)}
+.stat{font-size:24px;font-weight:800;color:var(--g)}.bar{height:14px;background:var(--g);border-radius:4px;margin:4px 0}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--gd);color:#fff;padding:10px 16px;border-radius:10px;display:none}
+</style></head><body>
+<header><div class="logo" onclick="go('home')" role="link" aria-label="FoodLink home"><svg viewBox="0 0 320 110" xmlns="http://www.w3.org/2000/svg"><g transform="translate(20 24)"><path d="M29 4 C5 4 -4 26 8 44 C20 60 43 53 49 36" fill="none" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/><path d="M49 36 L36 39 M49 36 L48 49" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round"/><path d="M19 33 C17 14 36 9 49 10 C48 27 36 38 19 33Z" fill="#16a34a"/><path d="M16 40 L39 20" stroke="#15803d" stroke-width="3" stroke-linecap="round"/></g><text x="85" y="56" font-size="36" font-weight="bold" fill="currentColor">Food<tspan fill="#16a34a">Link</tspan></text><text x="87" y="77" font-size="10" letter-spacing="1.4" fill="currentColor" opacity=".7">CONNECTING SURPLUS TO PURPOSE</text></svg></div><nav id="nav"></nav></header>
+<main id="m"></main><div id="toast" role="status"></div>
+<script>
+const K='fl2',D=864e5,N=Date.now(),$=s=>document.querySelector(s);
+const USERS={provider:['Marina Grand Hotel','Adyar'],receiver:['Annai Food Bank','Madipakkam'],recycler:['EcoLoop Composters','Tambaram'],admin:['FoodLink Admin','Guindy']};
+const mk=(id,t,title,cat,q,u,org,area,d)=>({id,t,title,cat,q,av:q,u,org,area,dl:N+d*D});
+const seed=()=>({u:null,id:30,L:[
+mk(1,'f','Premium rice','Rice and grains',25,'kg','Marina Grand Hotel','Adyar',6),mk(2,'f','Wheat flour','Flour and dry ingredients',15,'kg','FreshKart Supermarket','Velachery',9),
+mk(3,'f','Toor dal','Pulses and lentils',20,'kg','Velan Foods','Guindy',12),mk(4,'f','Packaged biscuits','Biscuits and snacks',100,'packets','FreshKart Supermarket','Anna Nagar',3),
+mk(5,'f','Sealed sunflower oil','Sealed cooking oil',10,'litres','Marina Grand Hotel','Adyar',20),mk(6,'f','Packaged oats','Packaged groceries',30,'boxes','Velan Foods','Porur',2),
+mk(7,'w','Banana leaf waste','Banana leaves',40,'kg','Spice Route Caterers','Perungudi',4),mk(8,'w','Fruit peel waste','Fruit peels',25,'kg','Marina Grand Hotel','Adyar',3),
+mk(9,'w','Vegetable scraps','Vegetable scraps',60,'kg','FreshKart Supermarket','Velachery',2),mk(10,'w','Coconut shells','Coconut shells',100,'kg','Spice Route Caterers','Tambaram',10),
+mk(11,'w','Coffee grounds','Coffee grounds',15,'kg','Marina Grand Hotel','Adyar',5)],
+R:[{id:1,l:3,by:'Annai Food Bank',q:5,s:'Completed'},{id:2,l:7,by:'EcoLoop Composters',q:20,s:'Completed'},{id:3,l:1,by:'Annai Food Bank',q:10,s:'Pending'}],
+N:[{id:1,r:'receiver',x:'New match: 25 kg of Premium rice is available 6 km from your location.',rd:0},{id:2,r:'recycler',x:'New match: 40 kg of banana leaf waste is available 5 km from your location.',rd:0},{id:3,r:'provider',x:'Collection request received for Premium rice.',rd:0}]});
+let S=JSON.parse(localStorage.getItem(K)||'null')||seed();
+const save=()=>localStorage.setItem(K,JSON.stringify(S));
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2200)};
+const go=h=>{location.hash=h};
+const st=l=>l.dl<Date.now()?'Expired':l.av<=0?'Reserved':'Available';
+const days=l=>Math.ceil((l.dl-Date.now())/D);
+const EM=[['rice','🍚'],['flour','🌾'],['dal','🫘'],['biscuit','🍪'],['oil','🌻'],['oat','🥣'],['banana','🍃'],['peel','🍊'],['vegetable','🥬'],['coconut','🥥'],['coffee','☕'],['tea','🍵']];
+const ic=(l,b)=>`<div class="im ${l.t==='w'?'w':''} ${b?'big':''}" role="img" aria-label="${l.title} (sample image)">${(EM.find(e=>l.title.toLowerCase().includes(e[0]))||[0,l.t==='f'?'📦':'♻️'])[1]}</div>`;
+const note=(r,x)=>S.N.unshift({id:Date.now()+Math.random(),r,x,rd:0});
+const org=()=>S.u&&USERS[S.u][0];
+function nav(){const u=S.u,p=location.hash.slice(1)||'home';
+const items=[['home','Home'],['market','Marketplace']].concat(u?[['dash',u==='admin'?'Admin':u==='provider'?'My Listings':'My Requests'],['notes','Notifications ('+S.N.filter(n=>n.r===u&&!n.rd).length+')'],['impact','Impact']]:[]);
+$('#nav').innerHTML=items.map(([h,t])=>`<a href="#${h}" class="${p===h?'on':''}">${t}</a>`).join('')+(u?`<a href="#home" onclick="S.u=null;save()">Logout</a>`:`<a href="#login" class="${p==='login'?'on':''}">Login</a>`)}
+function card(l){const s=st(l),f=l.t==='f';return `<div class="card">${ic(l)}<span class="tag ${f?'':'w'}">${f?'Free donation':'Free collection'}</span> <span class="tag ${s==='Available'?'':'x'}">${s}</span>
+<h3 style="margin:8px 0 2px">${l.title}</h3><div class="s2">${l.cat} · ${l.av}/${l.q} ${l.u} left<br>${l.org} · ${l.area}<br>${s==='Expired'?'Deadline passed':days(l)+' day(s) left to collect'}</div>
+<p><button class="btn s" onclick="go('l-${l.id}')">View Details</button></p></div>`}
+function home(){return `<div class="hero"><h1>Surplus Today. Opportunity Tomorrow.</h1><p class="s2">Connect surplus food products and organic resources with organizations that need them. Reduce waste, support communities and build a sustainable future.</p>
+<button class="btn" onclick="go('market')">Explore Marketplace</button> <button class="btn o" onclick="go('login')">Join FoodLink</button></div>
+<div class="grid"><div class="card"><h3>FoodLink Donate</h3><p class="s2">Sealed, unexpired food products to verified charities.</p><button class="btn s" onclick="tab='f';go('market')">Browse food</button></div>
+<div class="card" style="border-color:var(--a)"><h3>FoodLink Recover</h3><p class="s2">Organic waste to recyclers. Never for consumption.</p><button class="btn s" style="background:var(--a)" onclick="tab='w';go('market')">Browse waste</button></div></div>
+<div class="card"><b>Demonstration statistics</b><div class="row"><div><div class="stat">12,450</div>kg food donated</div><div><div class="stat">28,600</div>kg waste recovered</div><div><div class="stat">350+</div>partners</div><div><div class="stat">1,250</div>collections</div></div></div>
+<div class="card"><b>How it works</b><ol><li>List available resources</li><li>Connect with suitable organizations</li><li>Request and arrange collection</li><li>Confirm collection and measure impact</li></ol></div>
+<p class="s2">Demo only. Mock login and verification are not production security, food-safety or legal assurance.</p>`}
+function login(){return `<div class="card"><h2>Login</h2><p class="s2">Simulated authentication, not real security. Demo password: Demo123</p>
+<label>Email</label><input id="em" value="provider@foodlink.demo"><label>Password</label><input id="pw" type="password" value="Demo123"><button class="btn" onclick="doLogin()">Login</button>
+<p class="s2">Or jump in as:</p><div class="row">${Object.keys(USERS).map(r=>`<button class="btn o" onclick="enter('${r}')">${r}</button>`).join('')}</div></div>`}
+function doLogin(){const r=$('#em').value.split('@')[0];if(!USERS[r]||$('#em').value!==r+'@foodlink.demo'||$('#pw').value!=='Demo123')return toast('Invalid demo credentials');enter(r)}
+function enter(r){S.u=r;save();toast('Welcome, '+USERS[r][0]);go('dash')}
+let tab='f',q='',cat='';
+function market(){const ls=S.L.filter(l=>l.t===tab&&l.title.toLowerCase().includes(q.toLowerCase())&&(!cat||l.cat===cat));const cats=[...new Set(S.L.filter(l=>l.t===tab).map(l=>l.cat))];
+return `<div class="row"><button class="btn ${tab==='f'?'':'o'}" onclick="tab='f';cat='';route()">Food Donations</button><button class="btn ${tab==='w'?'':'o'}" style="${tab==='w'?'background:var(--a)':'color:var(--a);border-color:var(--a)'}" onclick="tab='w';cat='';route()">Organic Waste</button></div>
+<div class="row" style="margin-top:8px"><input placeholder="Search listings" value="${q}" oninput="q=this.value;route(1)"><select onchange="cat=this.value;route()"><option value="">All categories</option>${cats.map(c=>`<option ${c===cat?'selected':''}>${c}</option>`).join('')}</select></div>
+<div class="grid" id="lg">${ls.map(card).join('')||'<div class="card">No listings match. Reset your filters.</div>'}</div>`}
+function detail(id){const l=S.L.find(x=>x.id==id);if(!l)return '<div class="card">Listing not found.</div>';const ok=S.u&&S.u===(l.t==='f'?'receiver':'recycler')&&st(l)==='Available';
+return `<div class="card">${ic(l,1)}<span class="tag ${l.t==='f'?'':'w'}">${l.t==='f'?'Food donation':'Organic waste'}</span><h2>${l.title}</h2><p>${l.cat}<br>${l.av} of ${l.q} ${l.u} available · ${st(l)}<br>${l.org}, ${l.area} (exact address shared after approval)<br>Collect within ${Math.max(days(l),0)} day(s)</p>
+<p class="s2">${l.t==='f'?'Sealed, unexpired product. Provider has declared it safe; this demo does not guarantee food safety.':'Not for human consumption.'}</p>
+${ok?`<label>Quantity (${l.u})</label><input id="rq" type="number" min="1" max="${l.av}" value="${l.av}"><button class="btn" onclick="request(${l.id})">Request collection</button>`:`<p class="s2">${S.u?'Only the matching role can request this listing while it is available.':'Log in as a receiver or recycler to request.'}</p>`}</div>`}
+function request(id){const l=S.L.find(x=>x.id==id),n=+$('#rq').value;if(!(n>0)||n>l.av||st(l)!=='Available')return toast('Enter a valid quantity within what is available');
+S.R.push({id:Date.now(),l:id,by:org(),q:n,s:'Pending'});note('provider','Collection request received for '+l.title+'.');save();toast('Request submitted');go('dash')}
+function setR(id,s){const r=S.R.find(x=>x.id===id),l=S.L.find(x=>x.id===r.l);
+if(s==='Approved'){if(r.q>l.av)return toast('Not enough quantity left');l.av-=r.q}
+if(s==='Cancelled'&&r.s==='Approved')l.av+=r.q;r.s=s;
+note(S.u==='provider'?(l.t==='f'?'receiver':'recycler'):'provider','Request for '+l.title+': '+s);save();toast(s);route()}
+const badge=s=>`<span class="tag ${/Rejected|Cancelled/.test(s)?'x':''}">${s}</span>`;
+function dash(){if(!S.u){go('login');return ''}const u=S.u;
+if(u==='admin')return `<h2>Admin</h2><div class="grid"><div class="card"><div class="stat">${S.L.filter(l=>st(l)==='Available').length}</div>active listings</div><div class="card"><div class="stat">${S.R.filter(r=>r.s==='Completed').length}</div>completed collections</div></div>
+<div class="card"><b>Organization verification (demo only, not regulatory)</b>${['Annai Food Bank','EcoLoop Composters','Velan Foods'].map(o=>`<p>${o} ${S.V[o]?'<span class="tag">Demo verified</span>':'<span class="tag w">Pending</span>'} <button class="btn s" onclick="S.V['${o}']=!S.V['${o}'];save();route()">${S.V[o]?'Revoke':'Verify'}</button></p>`).join('')}</div>
+<div class="card"><b>Listing moderation</b>${S.L.map(l=>`<p>${l.title} (${st(l)}) <button class="btn s r" onclick="S.L=S.L.filter(x=>x.id!==${l.id});save();route()">Remove</button></p>`).join('')}</div>`;
+const mine=u==='provider'?S.R.filter(r=>S.L.find(l=>l.id===r.l).org===org()):S.R.filter(r=>r.by===org());
+let h=`<h2>${org()}</h2>`;
+if(u==='provider')h+=`<div class="card"><b>Create listing</b><div class="row"><div><label>Type</label><select id="nt"><option value="f">Food donation</option><option value="w">Organic waste</option></select></div><div><label>Title</label><input id="ntl"></div></div>
+<div class="row"><div><label>Quantity</label><input id="nq" type="number"></div><div><label>Unit</label><select id="nu"><option>kg</option><option>litres</option><option>packets</option><option>boxes</option></select></div><div><label>Expiry / deadline</label><input id="nd" type="date"></div></div>
+<label><input type="checkbox" id="ns" style="width:auto"> I declare this is unexpired, sealed and safe (food) or uncontaminated (waste)</label><br><button class="btn" onclick="publish()">Publish</button></div>
+<b>My listings</b>${S.L.filter(l=>l.org===org()).map(l=>`<div class="card">${l.title} · ${l.av}/${l.q} ${l.u} · ${st(l)} <button class="btn s r" onclick="S.L=S.L.filter(x=>x.id!==${l.id});save();route()">Cancel</button></div>`).join('')||'<div class="card">No listings yet.</div>'}`;
+h+=`<b>${u==='provider'?'Incoming requests':'My requests'}</b>`+(mine.map(r=>{const l=S.L.find(x=>x.id===r.l);let a='';
+if(u==='provider'&&r.s==='Pending')a=`<button class="btn s" onclick="setR(${r.id},'Approved')">Approve</button> <button class="btn s r" onclick="setR(${r.id},'Rejected')">Reject</button>`;
+if(u!=='provider'&&r.s==='Pending')a=`<button class="btn s r" onclick="setR(${r.id},'Cancelled')">Cancel</button>`;
+if(u!=='provider'&&r.s==='Approved')a=`<button class="btn s" onclick="setR(${r.id},'Completed')">Confirm collection</button> <button class="btn s r" onclick="setR(${r.id},'Cancelled')">Cancel</button>`;
+return `<div class="card">${l.title} · ${r.q} ${l.u} · ${r.by} ${badge(r.s)}<div style="margin-top:6px">${a}</div></div>`}).join('')||'<div class="card">No requests yet.</div>');
+return h+`<p><button class="btn o s" onclick="localStorage.removeItem(K);S=seed();toast('Demo data reset');go('home')">Reset demo data</button></p>`}
+function publish(){const t=$('#ntl').value.trim(),q=+$('#nq').value,d=new Date($('#nd').value).getTime();
+if(!t||!(q>0)||!d||d<Date.now())return toast('Enter a title, positive quantity and a future date');if(!$('#ns').checked)return toast('Safety declaration required');
+const ty=$('#nt').value,l=mk(++S.id,ty,t,ty==='f'?'Packaged groceries':'Other organic materials',q,$('#nu').value,org(),'Adyar',0);l.dl=d;S.L.push(l);
+note(ty==='f'?'receiver':'recycler','New match: '+q+' '+l.u+' of '+t+' is available near you.');save();toast('Listing published');route()}
+function notes(){if(!S.u)return go('login'),'';const ns=S.N.filter(n=>n.r===S.u);
+return `<h2>Notifications</h2><button class="btn o s" onclick="S.N.forEach(n=>n.r===S.u&&(n.rd=1));save();route()">Mark all as read</button>`+(ns.map(n=>`<div class="card" style="${n.rd?'opacity:.6':''}">${n.x}${n.rd?'':` <button class="btn s" onclick="S.N.find(x=>x.id==${n.id}).rd=1;save();route()">Mark read</button>`}</div>`).join('')||'<div class="card">Nothing yet.</div>')}
+function impact(){const done=S.R.filter(r=>r.s==='Completed'),by={};done.forEach(r=>{const l=S.L.find(x=>x.id===r.l);if(l){const k=(l.t==='f'?'Food':'Waste')+' · '+l.cat+' ('+l.u+')';by[k]=(by[k]||0)+r.q}});
+const mx=Math.max(1,...Object.values(by));
+return `<h2>Impact</h2><p class="s2">Totals stay per unit and are never mixed. Illustrative demo data.</p>`+(Object.entries(by).map(([k,v])=>`<div class="card">${k}: <b>${v}</b><div class="bar" style="width:${v/mx*100}%"></div></div>`).join('')||'<div class="card">No completed collections yet.</div>')+`<button class="btn o" onclick="csv()">Export CSV</button>`}
+function csv(){const rows=[['Listing','Organization','Quantity','Status']].concat(S.R.map(r=>[S.L.find(l=>l.id===r.l)?.title,r.by,r.q,r.s]));
+const a=document.createElement('a');a.href='data:text/csv,'+encodeURIComponent(rows.map(r=>r.join(',')).join('\n'));a.download='foodlink.csv';a.click()}
+function route(keep){const p=location.hash.slice(1)||'home';const v=p.startsWith('l-')?detail(p.slice(2)):({home,login,market,dash,notes,impact}[p]||home)();
+if(keep&&p==='market'){$('#lg').innerHTML=S.L.filter(l=>l.t===tab&&l.title.toLowerCase().includes(q.toLowerCase())&&(!cat||l.cat===cat)).map(card).join('')||'<div class="card">No listings match.</div>'}else $('#m').innerHTML=v;nav()}
+addEventListener('hashchange',()=>route());route();setInterval(()=>{S.L.forEach(l=>{});route(1)},60000);
+</script></body></html>
